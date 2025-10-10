@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Visualizar Detalhe do Projeto</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h1>Detalhe do Projeto</h1>
+
+<div class="view-container">
+    <p><strong>Projeto:</strong> <span th:text="${detalheProjeto.projeto.nome}"></span></p>
+    <p><strong>Orçamento:</strong> R$ <span th:text="${detalheProjeto.orcamento}"></span></p>
+    <p><strong>Cliente:</strong> <span th:text="${detalheProjeto.cliente}"></span></p>
+    <p><strong>Gerente Responsável:</strong> <span th:text="${detalheProjeto.gerenteResponsavel.nome}"></span></p>
+    <p><strong>Risco:</strong> <span th:text="${detalheProjeto.risco}"></span></p>
+    <p><strong>Comentários Adicionais:</strong></p>
+    <p th:text="${detalheProjeto.comentariosAdicionais}"></p>
+</div>
+
+<a th:href="@{/detalhes}" class="button">Voltar</a>
+
+</body>
+</html>

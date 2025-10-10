@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Detalhes do Projeto</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h1>Detalhes dos Projetos</h1>
+
+<a th:href="@{/detalhes/form}" class="button">Adicionar Novo Detalhe</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Projeto</th>
+            <th>Cliente</th>
+            <th>Gerente</th>
+            <th>Risco</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="detalhe : ${detalhes}">
+            <td th:text="${detalhe.projeto.nome}"></td>
+            <td th:text="${detalhe.cliente}"></td>
+            <td th:text="${detalhe.gerenteResponsavel.nome}"></td>
+            <td th:text="${detalhe.risco}"></td>
+            <td>
+                <a th:href="@{/detalhes/ver/{id}(id=${detalhe.id})}" class="button">Visualizar</a>
+                <a th:href="@{/detalhes/form/{id}(id=${detalhe.id})}" class="button">Editar</a>
+                <a th:href="@{/detalhes/delete/{id}(id=${detalhe.id})}" class="button delete">Deletar</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalhes do Projeto</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h1 th:text="${projeto.nome}">Nome do Projeto</h1>
+<p>ID: <span th:text="${projeto.id}">1</span></p>
+<a th:href="@{/projetos}" class="button">Voltar</a>
+</body>
+</html>

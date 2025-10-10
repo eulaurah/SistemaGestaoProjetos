@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <nav class="menu">
+        <div class="dropdown">
+            <button class="dropbtn">Projetos</button>
+            <div class="dropdown-content">
+                <a th:href="@{/projetos/form}">Adicionar</a>
+                <a th:href="@{/projetos}">Listar</a>
+                <a th:href="@{/projetos/view/1}">Visualizar</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <button class="dropbtn">Tarefas</button>
+            <div class="dropdown-content">
+                <a th:href="@{/tarefas/form}">Adicionar</a>
+                <a th:href="@{/tarefas}">Listar</a>
+                <a th:href="@{/tarefas/view/1}">Visualizar</a>
+            </div>
+        </div>
+    </nav>
+</header>
+</body>
+</html>

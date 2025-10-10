@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Projetos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h1>Projetos</h1>
+<a th:href="@{/projetos/form}" class="button">Novo Projeto</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="projeto : ${projetos}">
+            <td th:text="${projeto.id}" data-label="ID">1</td>
+            <td th:text="${projeto.nome}" data-label="Nome">Nome do Projeto</td>
+            <td data-label="Ações">
+                <a th:href="@{/projetos/view/{id}(id=${projeto.id})}" class="button">Visualizar</a>
+                <a th:href="@{/projetos/form/{id}(id=${projeto.id})}" class="button">Editar</a>
+                <a th:href="@{/projetos/delete/{id}(id=${projeto.id})}" class="button"
+                   onclick="return confirm('Tem certeza que deseja deletar?')">Deletar</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>

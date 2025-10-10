@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulário de Tarefa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h1 th:text="${tarefa.id} == null ? 'Nova Tarefa' : 'Editar Tarefa'">Nova Tarefa</h1>
+
+<form th:action="@{/tarefas/salvar}" th:object="${tarefa}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <!-- Título -->
+    <label for="titulo">Título:</label>
+    <input type="text" id="titulo" th:field="*{titulo}" required />
+
+    <!-- Descrição -->
+    <label for="descricao">Descrição:</label>
+    <textarea id="descricao" th:field="*{descricao}" rows="5"></textarea>
+
+    <!-- Projeto -->
+    <label for="projeto">Projeto:</label>
+    <select id="projeto" th:field="*{projeto}" required>
+        <option th:each="p : ${projetos}" th:value="${p}" th:text="${p.nome}"></option>
+    </select>
+
+    <!-- Responsável -->
+    <label for="responsavel">Responsável:</label>
+    <select id="responsavel" th:field="*{responsavel}" required>
+        <option th:each="u : ${usuarios}" th:value="${u}" th:text="${u.nome}"></option>
+    </select>
+
+    <!-- Data Início -->
+    <label for="dataInicio">Data de Início:</label>
+    <input type="date" id="dataInicio" th:field="*{dataInicio}" required />
+
+    <!-- Data Fim Prevista -->
+    <label for="dataFimPrevista">Data Fim Prevista:</label>
+    <input type="date" id="dataFimPrevista" th:field="*{dataFimPrevista}" required />
+
+    <!-- Status -->
+    <label for="status">Status:</label>
+    <select id="status" th:field="*{status}" required>
+        <option th:each="s : ${T(ifpb.edu.br.model.enums.StatusTarefa).values()}"
+                th:value="${s}" th:text="${s}"></option>
+    </select>
+
+    <button type="submit" class="button">Salvar</button>
+</form>
+
+<a th:href="@{/tarefas}" class="button">Voltar</a>
+
+</body>
+</html>

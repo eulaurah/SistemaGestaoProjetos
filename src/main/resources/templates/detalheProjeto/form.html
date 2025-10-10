@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalhes do Projeto</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h1 th:text="${detalheProjeto.id} == null ? 'Novo Detalhe do Projeto' : 'Editar Detalhe do Projeto'">
+    Novo Detalhe do Projeto
+</h1>
+
+<form th:action="@{/detalhes/salvar}" th:object="${detalheProjeto}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <!-- Projeto associado -->
+    <label for="projeto">Projeto:</label>
+    <select id="projeto" th:field="*{projeto}" required>
+        <option th:each="p : ${projetos}" th:value="${p}" th:text="${p.nome}"></option>
+    </select>
+
+    <!-- Orçamento -->
+    <label for="orcamento">Orçamento:</label>
+    <input type="number" step="0.01" id="orcamento" th:field="*{orcamento}" required />
+
+    <!-- Cliente -->
+    <label for="cliente">Cliente:</label>
+    <input type="text" id="cliente" th:field="*{cliente}" required />
+
+    <!-- Gerente Responsável -->
+    <label for="gerente">Gerente Responsável:</label>
+    <select id="gerente" th:field="*{gerenteResponsavel}" required>
+        <option th:each="u : ${usuarios}" th:value="${u}" th:text="${u.nome}"></option>
+    </select>
+
+    <!-- Risco -->
+    <label for="risco">Risco:</label>
+    <select id="risco" th:field="*{risco}" required>
+        <option th:each="r : ${T(ifpb.edu.br.model.enums.Risco).values()}"
+                th:value="${r}" th:text="${r}"></option>
+    </select>
+
+    <!-- Comentários Adicionais -->
+    <label for="comentarios">Comentários Adicionais:</label>
+    <textarea id="comentarios" th:field="*{comentariosAdicionais}" rows="5"></textarea>
+
+    <button type="submit" class="button">Salvar</button>
+</form>
+
+<a th:href="@{/detalhes}" class="button">Voltar</a>
+
+</body>
+</html>

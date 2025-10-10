@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulário de Projeto</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h1 th:text="${projeto.id} == null ? 'Novo Projeto' : 'Editar Projeto'">Novo Projeto</h1>
+
+<form th:action="@{${projeto.id} == null ? '/projetos/save' : '/projetos/update'}" th:object="${projeto}" method="post">
+    <input type="hidden" th:field="*{id}" />
+    <label for="nome">Nome:</label>
+    <input type="text" id="nome" th:field="*{nome}" required />
+    <button type="submit" class="button">Salvar</button>
+</form>
+</body>
+</html>

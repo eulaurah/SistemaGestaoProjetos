@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Visualizar Tarefa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h1>Detalhes da Tarefa</h1>
+
+<div class="view-container">
+    <p><strong>Título:</strong> <span th:text="${tarefa.titulo}"></span></p>
+    <p><strong>Descrição:</strong> <span th:text="${tarefa.descricao}"></span></p>
+    <p><strong>Projeto:</strong> <span th:text="${tarefa.projeto.nome}"></span></p>
+    <p><strong>Responsável:</strong> <span th:text="${tarefa.responsavel.nome}"></span></p>
+    <p><strong>Data Início:</strong> <span th:text="${tarefa.dataInicio}"></span></p>
+    <p><strong>Data Fim Prevista:</strong> <span th:text="${tarefa.dataFimPrevista}"></span></p>
+    <p><strong>Status:</strong> <span th:text="${tarefa.status}"></span></p>
+</div>
+
+<a th:href="@{/tarefas}" class="button">Voltar</a>
+
+</body>
+</html>
